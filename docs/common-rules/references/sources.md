@@ -91,3 +91,13 @@ Java find/get/getRequired의 역할·값 없음 계약은 사용자가 선택한
 - [Apache Kafka 지침](https://github.com/apache/kafka/blob/trunk/AGENTS.md#coding-conventions), [Apache Flink 호환성 테스트](https://github.com/apache/flink/blob/master/flink-table/flink-table-runtime/AGENTS.md#testing-patterns): 모듈 간 동작을 이어서 검증하고 이전에 저장한 데이터도 비교하는 기준을 참고했다.
 - [Apache DataFusion Comet 오류 분류](https://datafusion.apache.org/comet/contributor-guide/bug_triage.html#prioritization-principles), [설정 동작 변경](https://datafusion.apache.org/comet/contributor-guide/config_conventions.html#changing-the-behavior-of-an-existing-config): 조용히 틀리는 결과를 찾아내고 호환 분기의 근거를 확인하는 기준을 참고했다.
 - [Apache Airflow 테스트 지침](https://github.com/apache/airflow/blob/main/AGENTS.md#testing-standards), [Apache DataFusion 리뷰 지침](https://datafusion.apache.org/contributor-guide/pr_review.html#review-the-test-coverage): 관찰 가능한 기대 결과, 유사 입력을 묶는 테스트, 수정 전후 회귀 검증을 참고했다.
+
+## 테스트 작성·정리·실패 처리 보강 (2026-12-01)
+
+하이체크에서 확정해 전달한 공통 문안과 아래 참고 자료 목록을 재사용해 changes.md의 테스트 절에 통합했다. 이번 반영에서는 외부 원문을 재열람하지 않았으며, 특정 도구의 설치나 프로젝트 전용 정책을 공통 의무로 추가하지 않았다.
+
+- [Apache Flink 테스트 작성](https://flink.apache.org/how-to-contribute/code-style-and-quality-common/#write-targeted-tests): 결함을 잡는 가장 좁은 검증 범위.
+- [Apache Beam 입출력 테스트](https://beam.apache.org/documentation/io/io-standards/), [실패 처리](https://beam.apache.org/contribute/postcommits-policies-details/): 실제 입출력 경계와 테스트 실패의 조사·처리.
+- [Google 단위 테스트](https://abseil.io/resources/swe-book/html/ch12.html), [코드 리뷰](https://google.github.io/eng-practices/review/reviewer/looking-for.html#tests): 관찰 가능한 동작, 기대값, 회귀 보호와 테스트 리뷰.
+- [Playwright 권장 사항](https://playwright.dev/docs/best-practices), [pytest 불안정 테스트](https://docs.pytest.org/en/stable/explanation/flaky.html): 격리·재현성·비동기 완료 조건과 불안정 원인 확인. 두 도구의 도입을 요구하지 않는다.
+- [Apache Kafka KIP-1090](https://cwiki.apache.org/confluence/spaces/KAFKA/pages/321719036/KIP-1090%2BFlaky%2BTest%2BManagement): 일시 제외의 사유·추적과 복귀 기준.
